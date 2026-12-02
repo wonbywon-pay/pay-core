@@ -1,0 +1,75 @@
+# 화이트리스트 방식: 전부 제외하고 이미지 빌드에 필요한 것만 다시 넣는다.
+# 새 파일이 생겨도 기본으로 컨텍스트에 들어가지 않아서 비밀 정보나 로컬 산출물이 섞이지 않는다.
+*
+
+!gradlew
+!gradle/wrapper/
+!settings.gradle.kts
+!build.gradle.kts
+!src/main/
+
+# 화이트리스트 안에서도 다시 막는다 (아래 규칙이 위 규칙보다 우선한다).
+# 이미지 레이어에 한 번 들어간 파일은 나중에 지워도 이전 레이어에 남는다.
+**/.env
+**/.env.*
+**/application-local.*
+**/application-secret.*
+**/application-prod.*
+**/*.pem
+**/*.key
+**/*.crt
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.keystore
+**/*.truststore
+**/.DS_Store
+**/*.swp
+**/*~
+
+# Gradle
+**/.gradle
+**/build
+**/.kotlin
+**/local.properties
+
+# Java / JVM
+**/*.class
+**/*.jar
+!gradle/wrapper/gradle-wrapper.jar
+**/hs_err_pid*
+**/replay_pid*
+**/*.hprof
+**/*.jfr
+**/*.log
+
+# IDE
+**/.idea
+**/*.iml
+**/*.ipr
+**/*.iws
+**/out
+**/.vscode
+**/*.code-workspace
+**/.classpath
+**/.project
+**/.settings
+**/.factorypath
+**/.springBeans
+**/.sts4-cache
+**/bin
+**/nbproject
+
+# OS
+**/._*
+**/.AppleDouble
+**/.Spotlight-V100
+**/.Trashes
+**/Thumbs.db
+**/[Dd]esktop.ini
+**/.directory
+
+# 소스 안의 build, out, bin 패키지는 다시 넣는다 (.gitignore와 같은 예외)
+!src/main/**/build
+!src/main/**/out
+!src/main/**/bin

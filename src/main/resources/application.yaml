@@ -1,0 +1,21 @@
+# 로컬 실행 기준 설정. 배포 때는 Vault 값이 External Secrets Operator를 거쳐 환경변수로 들어와 같은 속성을 덮어쓴다.
+spring:
+  application:
+    name: pay-core
+  config:
+    # 로컬 비밀번호는 프로젝트 루트의 .env에서 읽는다 (.gitignore 대상, 형식은 .env.example)
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:mysql://${PAY_DB_HOST:localhost}:${PAY_DB_PORT:3306}/${PAY_DB_NAME:wonbywon}?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+    username: ${PAY_DB_APP_USER:pay_app}
+    password: ${PAY_DB_APP_PASSWORD}
+  flyway:
+    # 스키마 변경은 migrator 계정으로 한다. 지정하지 않으면 앱 계정을 그대로 쓴다.
+    user: ${PAY_DB_MIGRATOR_USER:${spring.datasource.username}}
+    password: ${PAY_DB_MIGRATOR_PASSWORD:${spring.datasource.password}}
+
+management:
+  otlp:
+    metrics:
+      export:
+        enabled: false

@@ -15,7 +15,18 @@ spring:
     password: ${PAY_DB_MIGRATOR_PASSWORD:${spring.datasource.password}}
 
 management:
+  tracing:
+    propagation:
+      type: w3c
+    sampling:
+      # 로컬은 전부 수집하고, 배포 때 환경변수로 낮춘다
+      probability: 1.0
   otlp:
     metrics:
       export:
         enabled: false
+
+logging:
+  pattern:
+    # 모든 로그 줄에 traceId, spanId를 붙인다. 배포 때는 LOGGING_STRUCTURED_FORMAT_CONSOLE=ecs로 JSON 전환
+    correlation: "[%X{traceId:-},%X{spanId:-}] "
